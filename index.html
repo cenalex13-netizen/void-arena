@@ -149,7 +149,6 @@ if (typeof YaGames !== 'undefined') {
     }
   }).catch(() => {});
 }
-
 const c = document.getElementById('c'), ctx = c.getContext('2d');
 let W = c.width = innerWidth, H = c.height = innerHeight;
 onresize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
@@ -175,16 +174,16 @@ if (isMobile) {
   if (localStorage.getItem('void_migrated_v4') === '1') return;
   let oldMap = { neon: 'base', ice: 'strider', toxic: 'hunter', blood: 'guard', solar: 'sniper', quantum: 'shadow', vamp: 'vampire', samurai: 'samurai', void: 'engineer', abs100: 'veteran' };
   let curOwned = JSON.parse(localStorage.getItem('void_owned_v2') || '["base"]');
-  let oldOwned1 = JSON.parse(localStorage.getItem('void_owned') || '[]');
+  let oldOwned1 = JSON.parse(localStorage.getItem('void_owned') || 'null') || new Array();
   oldOwned1.forEach(id => { let mapped = oldMap[id] || id; if (!curOwned.includes(mapped)) curOwned.push(mapped); });
   localStorage.setItem('void_owned_v2', JSON.stringify(curOwned));
 
   let oldEq1 = localStorage.getItem('void_eq');
   if (oldEq1 && !localStorage.getItem('void_eq_v2')) localStorage.setItem('void_eq_v2', oldMap[oldEq1] || 'base');
 
-  let lb3 = JSON.parse(localStorage.getItem('void_lb_v3') || '[]');
-  ['void_lb_v2', 'void_lb'].forEach(key => {
-    let oldLb = JSON.parse(localStorage.getItem(key) || '[]');
+  let lb3 = JSON.parse(localStorage.getItem('void_lb_v3') || 'null') || new Array();
+  new Array('void_lb_v2', 'void_lb').forEach(key => {
+    let oldLb = JSON.parse(localStorage.getItem(key) || 'null') || new Array();
     oldLb.forEach(item => { if (!lb3.some(x => x.sc === item.sc && x.wv === item.wv)) lb3.push(item); });
   });
   lb3.sort((a, b) => b.sc - a.sc);
@@ -297,7 +296,7 @@ window.saveNick = function() {
 };
 if (!playerNick) document.getElementById('nick-modal').classList.remove('hide'); else refreshNickUI();
 
-const SKINS = [
+const SKINS = new Array(
   { id: 'base',     name: 'Базовый',        cost: 0,     col: '#c084fc', glow: '#a855f7', bul: '#38bdf8', ult: 'wave',   ultName: 'ИМПУЛЬС',      perk: 'Сбалансированный боец' },
   { id: 'strider',  name: 'Странник',       cost: 300,   col: '#38bdf8', glow: '#0284c7', bul: '#bae6fd', ult: 'wave',   ultName: 'ИМПУЛЬС',      perk: '+15% Скорость • Быстрый рывок' },
   { id: 'hunter',   name: 'Охотник',        cost: 650,   col: '#4ade80', glow: '#16a34a', bul: '#86efac', ult: 'wave',   ultName: 'ИМПУЛЬС',      perk: '+18% Урон выстрелов' },
@@ -312,9 +311,9 @@ const SKINS = [
   { id: 'paladin',  name: 'Паладин',        cost: 9500,  col: '#fde047', glow: '#ca8a04', bul: '#fef9c3', ult: 'shield', ultName: 'БАРЬЕР',       perk: '+2 Энергощита и +15% Броня • УЛЬТА: Полный щит' },
   { id: 'reaper',   name: 'Жнец',           cost: 12000, col: '#818cf8', glow: '#4f46e5', bul: '#c7d2fe', ult: 'fury',   ultName: 'ЖАТВА',        perk: '+25% Крит, +4 Вампиризм и +20% Урон • УЛЬТА: Ярость' },
   { id: 'veteran',  name: 'Ветеран',        cost: 18000, col: '#f8fafc', glow: '#38bdf8', bul: '#ffffff', ult: 'omega',  ultName: 'АННИГИЛЯЦИЯ',  perk: 'НАГРАДА 100 В.: +35% Урон, +30% Крит, +75 HP, +1 Ствол' },
-{ id: 'pumpkin',  name: 'Жнец Тыкв',      cost: 999999,col: '#fb923c', glow: '#ea580c', bul: '#facc15', ult: 'omega',  ultName: 'ТЫКВОКАЛИПСИС',perk: 'НАГРАДА ХЭЛЛОУИНА (200 В.): Взрывные пули, +50% Урон, +100 HP' },
-{ id: 'frostgod', name: 'Морозный Титан', cost: 999999,col: '#7dd3fc', glow: '#0284c7', bul: '#e0f2fe', ult: 'storm',  ultName: 'АБСОЛЮТНЫЙ НОЛЬ',perk: 'НАГРАДА НОВОГО ГОДА (100 В.): Ледяные пули, +70% Урон, +150 HP, +3 Щита' }
-];
+  { id: 'pumpkin',  name: 'Жнец Тыкв',      cost: 999999,col: '#fb923c', glow: '#ea580c', bul: '#facc15', ult: 'omega',  ultName: 'ТЫКВОКАЛИПСИС',perk: 'НАГРАДА ХЭЛЛОУИНА (200 В.): Взрывные пули, +50% Урон, +100 HP' },
+  { id: 'frostgod', name: 'Морозный Титан', cost: 999999,col: '#7dd3fc', glow: '#0284c7', bul: '#e0f2fe', ult: 'storm',  ultName: 'АБСОЛЮТНЫЙ НОЛЬ',perk: 'НАГРАДА НОВОГО ГОДА (100 В.): Ледяные пули, +70% Урон, +150 HP, +3 Щита' }
+);
 const DIFFS = {
   easy:   { id: 'easy',   name: 'EASY',   hp: 0.65, spd: 0.85, cnt: 1.1, dmg: 0.65, score: 0.8, coinCh: 0.05, coinVal: 1, col: '#22c55e' },
   normal: { id: 'normal', name: 'NORMAL', hp: 0.90, spd: 1.0,  cnt: 1.4, dmg: 0.95, score: 1.0, coinCh: 0.09, coinVal: 1, col: '#a855f7' },
@@ -463,7 +462,7 @@ window.selectSkin = function(id) {
 };
 
 function renderLB() {
-  let list = JSON.parse(localStorage.getItem('void_lb_v3') || '[]');
+  let list = JSON.parse(localStorage.getItem('void_lb_v3') || 'null') || new Array();
   const el = document.getElementById('lb');
   el.innerHTML = '';
   let h = document.createElement('div');
@@ -492,7 +491,7 @@ function renderLB() {
 }
 
 function saveScore() {
-  let list = JSON.parse(localStorage.getItem('void_lb_v3') || '[]');
+  let list = JSON.parse(localStorage.getItem('void_lb_v3') || 'null') || new Array();
   list.push({ nk: playerNick || 'Игрок', sc, wv, df: curDiff.id, loc: curLoc });
   list.sort((a, b) => b.sc - a.sc);
   localStorage.setItem('void_lb_v3', JSON.stringify(list.slice(0, 7)));
@@ -506,11 +505,11 @@ function saveScore() {
 function makeDiffButtons() {
   const btns = document.getElementById('btns');
   btns.innerHTML = '';
-  const modes = [
+  const modes = new Array(
     { id: 'easy', label: 'EASY', cls: 'btn-easy' },
     { id: 'normal', label: 'NORMAL', cls: '' },
     { id: 'hard', label: 'HARD', cls: 'btn-hard' }
-  ];
+  );
   modes.forEach(md => {
     let b = document.createElement('button');
     if (md.cls) b.className = md.cls;
@@ -583,13 +582,13 @@ function showLocationCompleteReward() {
   btns.append(bInf, bPrest);
 }
 
-const RARITIES = [
+const RARITIES = new Array(
   { id: 'common', name: 'Обычная',     col: '#94a3b8', w: 48.23, bw: 0   },
   { id: 'rare',   name: 'Редкая',      col: '#38bdf8', w: 32.0,  bw: 25.9 },
   { id: 'epic',   name: 'Эпическая',   col: '#c084fc', w: 14.0,  bw: 44.0 },
   { id: 'leg',    name: 'Легендарная', col: '#facc15', w: 4.5,   bw: 25.0 },
   { id: 'mythic', name: 'МИФИЧЕСКАЯ',  col: '#f43f5e', w: 1.27,  bw: 5.1  }
-];
+);
 
 function upg() {
   let maxW = getMaxWave(curLoc);
@@ -604,7 +603,7 @@ function upg() {
     ? 'Повышенный шанс на Эпические, Легендарные и Мифические навыки!'
     : 'Выбери карту навыка:';
 
-  const pool = [
+  const pool = new Array(
     { r: 'common', n: '+22% Урон пуль', f: () => p.dmg *= 1.22 },
     { r: 'common', n: '+16% Скорострельность', f: () => p.fr = Math.max(3, p.fr * 0.84) },
     { r: 'common', n: '+35 Макс. HP и лечение', f: () => { p.mHp += 35; p.hp = p.mHp; } },
@@ -639,7 +638,7 @@ function upg() {
     { r: 'leg',    n: 'АРТИЛЛЕРИЯ (+2 Турели и +2 Пробития!)', f: () => { p.turrets += 2; p.pierce += 2; } },
     { r: 'mythic', n: 'ЯДЕРНЫЙ СИНТЕЗ: +4 Ствола + Взрывные пули!', f: () => { p.ms += 4; p.blast += 2; p.dmg *= 1.3; } },
     { r: 'mythic', n: 'БЕССМЕРТНЫЙ ФЕНИКС: +150 HP, +5 Вампиризм + Воскрешение!', f: () => { p.mHp += 150; p.hp = p.mHp; p.vamp += 5; p.phoenix++; } }
-  ];
+  );
 
   let chosen = new Array();
   let cardCount = wasBossWave ? 4 : 3;
@@ -675,7 +674,7 @@ function upg() {
   });
 }
 
-const VOID_BOSSES = [
+const VOID_BOSSES = new Array(
   { id: 'boss1',   name: 'АРХОНТ ПУСТОТЫ',        col: '#ef4444', ringCol: '#fca5a5', r: 58, spd: 1.4, hpM: 1.3,  sides: 8,  atk: 'laser'  },
   { id: 'boss2',   name: 'ПОЖИРАТЕЛЬ МИРОВ',      col: '#a855f7', ringCol: '#e879f9', r: 64, spd: 1.6, hpM: 1.4,  sides: 6,  atk: 'pull'   },
   { id: 'boss3',   name: 'ЛЕВИАФАН',              col: '#f97316', ringCol: '#fdba74', r: 78, spd: 1.1, hpM: 2.0,  sides: 4,  atk: 'wall'   },
@@ -684,22 +683,22 @@ const VOID_BOSSES = [
   { id: 'boss6',   name: 'ХРОНОС',                col: '#2dd4bf', ringCol: '#99f6e4', r: 60, spd: 2.3, hpM: 1.45, sides: 10, atk: 'cross'  },
   { id: 'boss7',   name: 'ОМЕГА-ДРЕДНОУТ',        col: '#f43f5e', ringCol: '#fda4af', r: 74, spd: 1.3, hpM: 2.2,  sides: 6,  atk: 'carpet' },
   { id: 'boss100', name: 'ИМПЕРАТОР ПУСТОТЫ',     col: '#facc15', ringCol: '#fef08a', r: 88, spd: 1.9, hpM: 3.5,  sides: 12, atk: 'omega'  }
-];
+);
 
-const HW_BOSSES = [
+const HW_BOSSES = new Array(
   { id: 'hw1',   name: 'ТЫКВЕННЫЙ КОРОЛЬ ДЖЕК', col: '#f97316', ringCol: '#facc15', r: 66, spd: 1.7, hpM: 1.7, sides: 9,  atk: 'rain'   },
 { id: 'hw2',   name: 'ВСАДНИК БЕЗ ГОЛОВЫ',    col: '#dc2626', ringCol: '#fb923c', r: 62, spd: 2.4, hpM: 1.6, sides: 5,  atk: 'charge' },
 { id: 'hw3',   name: 'ДРЕВНИЙ ЛИЧ СКЛЕПА',    col: '#10b981', ringCol: '#a7f3d0', r: 68, spd: 1.5, hpM: 1.9, sides: 7,  atk: 'necro'  },
 { id: 'hw4',   name: 'КРОВАВЫЙ ГРАФ НОЧИ',    col: '#e11d48', ringCol: '#fda4af', r: 64, spd: 2.1, hpM: 1.8, sides: 6,  atk: 'laser'  },
 { id: 'hw200', name: 'ПОВЕЛИТЕЛЬ КОШМАРОВ',   col: '#fb923c', ringCol: '#ef4444', r: 96, spd: 2.1, hpM: 4.5, sides: 14, atk: 'omega'  }
-];
-const NY_BOSSES = [
+);
+const NY_BOSSES = new Array(
 { id: 'ny1',   name: 'ЛЕДЯНОЙ ДЕД МОРОЗ',     col: '#38bdf8', ringCol: '#e0f2fe', r: 72, spd: 1.9, hpM: 2.4, sides: 8,  atk: 'blizzard' },
 { id: 'ny2',   name: 'СНЕЖНЫЙ ГОЛЕМ',         col: '#bae6fd', ringCol: '#ffffff', r: 84, spd: 1.4, hpM: 3.0, sides: 6,  atk: 'wall'     },
 { id: 'ny3',   name: 'ВЬЮЖНАЯ ВЕДЬМА',        col: '#818cf8', ringCol: '#c7d2fe', r: 64, spd: 2.5, hpM: 2.3, sides: 5,  atk: 'cross'    },
 { id: 'ny4',   name: 'КРАМПУС',               col: '#f43f5e', ringCol: '#7dd3fc', r: 70, spd: 2.6, hpM: 2.6, sides: 7,  atk: 'charge'   },
 { id: 'ny100', name: 'ПОВЕЛИТЕЛЬ ВЕЧНОЙ ЗИМЫ',col: '#7dd3fc', ringCol: '#facc15', r: 102,spd: 2.3, hpM: 5.5, sides: 16, atk: 'ny_omega' }
-];
+);
 function doDash() {
   if (st !== 'PLAY' || p.dCd > 0) return;
   p.dT = 11; p.dCd = p.dMax; snd(650, 'sine', 0.22, 0.25, 150); boom(p.x, p.y, p.skin.col, 14);
@@ -1313,7 +1312,7 @@ lasers.forEach(l => {
 let ex = l.x + Math.cos(l.ang) * 1800, ey = l.y + Math.sin(l.ang) * 1800;
 ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.lineTo(ex, ey);
 if (l.warn > 0) {
-ctx.strokeStyle = l.col; ctx.lineWidth = 2; ctx.setLineDash([10, 10]); ctx.globalAlpha = 0.65; ctx.stroke(); ctx.setLineDash([]);
+ctx.strokeStyle = l.col; ctx.lineWidth = 2; ctx.setLineDash(new Array(10, 10)); ctx.globalAlpha = 0.65; ctx.stroke(); ctx.setLineDash(new Array());
 } else {
 ctx.strokeStyle = l.col; ctx.lineWidth = 22; ctx.globalAlpha = 0.5; ctx.stroke();
 ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.globalAlpha = 1; ctx.stroke();
@@ -1379,7 +1378,7 @@ ctx.font = 'bold 14px sans-serif';
 tx.forEach(o => { ctx.globalAlpha = o.l / 20; ctx.fillStyle = o.c || '#fff'; ctx.fillText(o.t, o.x, o.y); });
 ctx.restore();
 if (isMobile && st === 'PLAY') {
-[joyL, joyR].forEach(j => {
+new Array(joyL, joyR).forEach(j => {
 if (j.id !== null) {
 ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(j.sx, j.sy, 45, 0, 6.28); ctx.stroke();
 ctx.fillStyle = 'rgba(168,85,247,0.5)'; ctx.beginPath(); ctx.arc(j.sx + j.dx * 45, j.sy + j.dy * 45, 18, 0, 6.28); ctx.fill();
