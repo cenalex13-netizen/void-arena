@@ -6,6 +6,7 @@
 <title>VOID ARENA</title>
 <script src="https://yandex.ru"></script>
 <style>
+  * { touch-action: none !important; -webkit-user-select: none; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #05030a; color: #fff; font-family: 'Segoe UI', sans-serif; overflow: hidden; user-select: none; touch-action: none; position: fixed; inset: 0; }
   canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
   #splash { position: fixed; inset: 0; background: #05030a; z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; transition: opacity 0.4s ease; }
@@ -1255,7 +1256,6 @@ ctx.fillRect(0, 0, W, H);
 ctx.save();
 ctx.translate(W / 2, H / 2);
 ctx.scale(CAM_ZOOM, CAM_ZOOM);
-if (shk > 0.5) ctx.translate((Math.random() - 0.5) * shk, (Math.random() - 0.5) * shk);
 ctx.translate(-cam.x, -cam.y);
 if (isNy) {
 ctx.fillStyle = '#061526'; ctx.fillRect(0, 0, AW, AH);
